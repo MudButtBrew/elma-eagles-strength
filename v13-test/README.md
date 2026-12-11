@@ -1,1 +1,1 @@
-Elma Eagles Strength v1.3 Test Build
+v1.3 candidate. Upload files to repository root only after testing. Team approval uses Firebase UID shared with owner. Personal records remain in localStorage. Ownership uses settings/ownership and published rules. Test with separate approved coach and athlete accounts before transfer.
