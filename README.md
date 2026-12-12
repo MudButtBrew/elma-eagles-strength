@@ -1,1 +1,2 @@
-v1.3 candidate. Upload files to repository root only after testing. Team approval uses Firebase UID shared with owner. Personal records remain in localStorage. Ownership uses settings/ownership and published rules. Test with separate approved coach and athlete accounts before transfer.Latest release: Version 1.4.9
+Elma Eagles Strength v1.6.29 — private archive
+Do not publish the watermarked iStock preview until redistribution permission is obtained. Replace with licensed footage if required. Team Progress baseline syncing remains unverified. Existing Firebase rules are managed separately.
