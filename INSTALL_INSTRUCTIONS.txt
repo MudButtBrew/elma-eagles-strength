@@ -1,24 +1,38 @@
-ELMA EAGLES STRENGTH — VERSION 1.6.48
-MEET REGISTRATION MOBILE CLEANUP
+ELMA EAGLES STRENGTH — VERSION 1.6.49
+QUICK REGISTRATION CHECKLISTS + COACH-MANAGED ATHLETES
 
-This update builds on 1.6.47 and preserves existing meet registrations.
 Upload only index.html and sw.js to the existing GitHub repository.
-Leave all other files and assets in place. Refresh/update the app afterward.
+Leave other app files and assets in place. Check for updates on your phone.
 
-COACH DASHBOARD → MEET REGISTRATION
-The six registration totals are now buttons. Tap Selected to view selected
-athletes and the available roster; tap the other totals to view the relevant
-completed and outstanding names. Tap the same box again to close its list.
-The list is hidden by default. Total fees shows fee per lifter, amount marked
-paid, and amount still due, based on saved registration flags.
-Choose Edit beside an athlete's name to use the full-width form. The form has
-larger controls and organized sections for athlete details, weigh-in, rack
-settings, opening attempts and registration status. Save to return to the list.
-For multiple athletes, open Selected → Bulk edit selected athletes. On phones,
-bulk edits appear as full-width, vertically stacked lifter forms; on a desktop,
-the wide register is retained. Save all bulk changes to commit the updates.
+MEET REGISTRATION:
+- Selected retains the roster list and individual/Bulk editors from 1.6.48.
+- Waivers, Paid and Registered show all roster names, in alphabetical order,
+  with one direct checkbox per athlete. Each change saves to the coach-only
+  registration record. Confirm before adding an unselected athlete to a meet.
+- Weighed in shows all roster names, a large official weight field, lb/kg
+  selector, and Save button per athlete. Class calculation follows the existing
+  declared-class rule and confirmed official class lists. A weigh-in may be
+  saved even if the class needs review; the app flags it for the coach.
+- Total fees is a display total, based on the selected athletes.
+- Archived meet status lists remain read-only. Counts are based on saved
+  selected athletes for the relevant meet, not the entire school roster.
 
-No additional Firebase rules are needed if the 1.6.47 coach-only registration
-rules are already published. Existing coach permissions, Firebase collections,
-meet activation and archiving, weight-class calculation, and manual LiftingCast
-registration remain unchanged. No live app or Firebase data was modified.
+ATHLETES WITHOUT PHONES:
+- Meet Registration: tap + Add athlete by name, enter name and optional squat,
+  bench, deadlift 1RM in pounds, and save. The new athlete is selected for the
+  current meet and appears in the coach's reusable roster for future meets.
+- Coaches Dashboard > Athlete Maxes: tap + Add athlete by name / 1RMs to add
+  a coach-managed athlete without selecting them for any particular meet.
+  Tap an existing coach-managed athlete, then Edit name / one-rep maxes.
+- The first positive saved max for each lift is the manual progress baseline;
+  future edits update Team Progress. No student account or phone is required.
+- Coach-managed athlete profiles are stored only in the existing private
+  meetRegistrationProfiles collection. Other students' device-synced profiles
+  are not modified. Removing a coach-managed athlete from Athlete Maxes removes
+  the reusable profile, not archived meet registration entries.
+
+FIREBASE:
+No extra Firebase security rules are necessary if the 1.6.47 coach-only rules
+are published. The existing registration collections and permissions are reused.
+No live student records, existing Firebase rules, or deployed app were changed.
+LiftingCast registration remains manual.
