@@ -1,0 +1,64 @@
+ELMA EAGLES STRENGTH — VERSION 1.6.47 (CUMULATIVE)
+
+You can install directly from version 1.6.45. It contains all Meet Registration
+features from 1.6.46 plus the new automatic class assignment and bulk editor.
+You do not need to install 1.6.46 first.
+
+FILES TO UPLOAD to your EXISTING GitHub repository:
+    index.html
+    sw.js
+
+Do not replace other repository files (manifest, header, icons, video,
+push notifications or Firebase assets). Keep all the existing assets.
+The service worker cache version was updated to 1647.
+
+FIRST: If you have not already published the Meet Registration rules, add the
+coach-only Firestore rules in FIREBASE_RULES_ADD_ON.txt. Keep all existing
+rules. Test that students, guests and unapproved accounts have no access to
+the new registration collections before entering student information.
+If you already added the same rules in 1.6.46, no new collection is needed.
+
+After committing the two app files, open the app and use Check for updates.
+Coach sign-in → Meet Registration → Active Meet / Schedule / History.
+
+SET UP THE OFFICIAL WEIGHT CLASSES:
+1. In Active Meet, tap Configure weight classes & registration details.
+2. Select the organizer’s official class-limit unit (lb or kg).
+3. Enter the official boys’ and girls’ class limits, comma separated, in
+   increasing order. If the organizer offers an unlimited class, append the
+   last finite limit with a plus sign (example: 114, 123, 132, 148, 148+).
+4. Save the registration details. Set the organizer's awards division labels
+   and team name if needed.
+5. In the athlete card, select declared class, then enter official bodyweight.
+   An athlete who is at or below that declared limit stays in that class.
+   Above the declared limit, the next eligible heavier class is selected.
+   If no declared class was entered, the smallest class that fits is assigned.
+   Both units can be used for entry; the calculation compares the converted
+   weight against the official limits without rounding.
+6. The limit of three per weight class / gender is automatically rechecked
+   when a draft weigh-in changes and the saved totals update on Save.
+   Bulk edit selected athletes can update weigh-ins, rack heights, openers,
+   waivers, fees and registration status together.
+
+IMPORTANT: The Red & Black Open boys’ example from the screenshots is included
+as an OPTIONAL load button. It is only an example, not confirmed as Centralia’s
+official classes. The screenshots do not establish the full girls’ class list.
+Enter or verify both official lists before using automatic class assignment.
+Until then, you can enter a class manually; the app will display a warning
+rather than guess the official class limits.
+
+RACK HEIGHTS: The existing student Rack Height Tracker remains device-only.
+Coach-entered squat and bench heights are saved in the private registration
+profile to carry forward. Verify the numbers on the actual competition rack.
+
+Centralia’s organizer information is already prefilled. Registration opens
+early because the organizer announced it was open. Other meets activate 15
+calendar days before the meet and archive on the following Monday (Pacific).
+
+LiftingCast registration remains manual. Use the organizer link and Copy
+Athlete Details to complete the organizer’s registration. An assigned class
+change inside this app does not automatically change a LiftingCast entry.
+The password is intentionally not in the app code.
+
+Tested locally with sample athletes and simulated Firebase; no live Firebase
+rules, student records, organizer registrations, or deployed app were changed.

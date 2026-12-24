@@ -1,0 +1,67 @@
+ELMA EAGLES — MEET REGISTRATION 1.6.47
+
+IMPORTANT: Before using Meet Registration with real students, the Firebase
+owner must publish coach-only rules for the new collections. This update
+does not transmit registrations to LiftingCast automatically.
+
+In Firebase Console → Firestore Database → Rules:
+1. Back up the existing rules. If you already published the 1.6.46 add-on,
+   its same collection protections can be reused; do not add duplicate rules.
+2. ADD the following function and match blocks INSIDE the existing
+   match /databases/{database}/documents { ... } block.
+   Do not replace or delete your existing rules.
+3. Check that no overlapping wildcard rule grants access to these new paths
+   to guests, anonymous athletes, or unapproved authenticated users.
+4. Test that approved coaches and the owner can read/write these paths,
+   while signed-out users, anonymous student accounts, and unapproved
+   Google accounts cannot read or write them. Then Publish.
+
+----- ADD INSIDE THE EXISTING DOCUMENTS MATCH BLOCK -----
+
+function canManageMeetRegistrationV1647() {
+  return request.auth != null &&
+    (exists(/databases/$(database)/documents/coaches/$(request.auth.uid)) ||
+      (exists(/databases/$(database)/documents/settings/ownership) &&
+       get(/databases/$(database)/documents/settings/ownership).data.ownerUid == request.auth.uid));
+}
+
+match /meetRegistrations/{meetId} {
+  allow read, create, update, delete: if canManageMeetRegistrationV1647();
+  match /athletes/{athleteId} {
+    allow read, create, update, delete: if canManageMeetRegistrationV1647();
+  }
+}
+
+match /meetRegistrationProfiles/{athleteId} {
+  allow read, create, update, delete: if canManageMeetRegistrationV1647();
+}
+
+----- END ADDITION -----
+
+Notes:
+- Registration data lives in meetRegistrations and its athlete subcollection;
+  gender, grade and coach-entered rack heights are carried forward from
+  meetRegistrationProfiles. Birth date and membership number are collected
+  only when explicitly enabled by a coach for a meet that requires them;
+  confirm school authorization before enabling these fields.
+  No registration information is saved in the student-visible competitions
+  documents, student maxes, browser localStorage or public source code.
+- Only names and existing three maxes come from Athlete Maxes. Grade and
+  division are entered once by a coach and reused. The athlete Rack Height
+  Tracker currently saves on each athlete’s device, not to the shared roster.
+  The coach can enter and carry forward rack settings, verifying on meet equipment.
+  Official weigh-ins, declared and assigned classes,
+  attempts, waiver, fee and registration checkboxes belong to each meet.
+- Retain registration information only as permitted by school policies.
+  If a student requests deletion, coordinate removal of any retained meet
+  records and registration profile with the school and Firebase owner.
+- LiftingCast: the link opens the organizer's site; use the password from the
+  organizer's email. The Copy Athlete Details action gives you information for
+  manual entry. Mark Registered after completing the organizer's workflow.
+- Centralia starts early because the organizer announced registration is open;
+  other meets appear starting exactly 15 days before their scheduled day.
+  The active period ends at midnight Pacific on the following Monday. Saved
+  entries remain in Meet History; nothing is automatically deleted.
+- Manage Competitions remains the authoritative season schedule. The built-in
+  Centralia starter registration is available even if the competition hasn't
+  yet been entered in that schedule.
